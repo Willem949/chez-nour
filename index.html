@@ -14,7 +14,7 @@
        et aperçu affiché quand on partage le lien sur WhatsApp, Facebook… -->
   <link rel="canonical" href="https://willem949.github.io/chez-nour/">
   <meta property="og:url" content="https://willem949.github.io/chez-nour/">
-  <meta property="og:image" content="https://willem949.github.io/chez-nour/images/partage.png">
+  <meta property="og:image" content="https://willem949.github.io/chez-nour/images/partage.jpg">
   <meta property="og:title" content="Chez Nour, restaurant méditerranéen à Colombes">
   <meta property="og:description" content="Couscous, tajines, mezzés et grillades faits maison. Réservez votre table.">
   <meta property="og:type" content="restaurant.restaurant">
@@ -23,12 +23,11 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="theme-color" content="#ab4324">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <meta name="theme-color" content="#fbf6ec">
+  <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/sorts-mill-goudy-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 
@@ -44,17 +43,14 @@
   <!-- ======================================================== EN-TÊTE === -->
   <header class="entete">
     <div class="largeur entete-ligne">
-      <a class="logo" href="#accueil">
-        <img src="images/logo.svg" alt="" width="40" height="40">
-        <span data-texte="nom">Chez Nour</span>
-      </a>
+      <a class="logo" href="#accueil" data-texte="nom">Chez Nour</a>
       <button id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu">
         <span class="bouton-menu-traits" aria-hidden="true"></span>Menu
       </button>
       <nav id="menu" class="menu" aria-label="Menu principal">
         <a href="#carte">La carte</a>
-        <a href="#maison">La maison</a>
-        <a href="#galerie">Galerie</a>
+        <a href="#maison">Qui sommes-nous</a>
+        <a href="#galerie">Photos</a>
         <a href="#infos">Horaires et accès</a>
         <a class="menu-reserver" href="#reservation">Réserver</a>
       </nav>
@@ -65,31 +61,22 @@
 
     <!-- ====================================================== ACCUEIL === -->
     <section id="accueil" class="accueil">
-      <div class="largeur accueil-texte">
-        <!-- ✏️ À MODIFIER : nom et phrase d'accroche -->
+      <!-- ✏️ À MODIFIER : photo principale, nom et phrase d'accroche -->
+      <div class="accueil-photo">
+        <img src="images/accueil.jpg" srcset="images/accueil-800.jpg 800w, images/accueil.jpg 1280w"
+             sizes="(min-width: 52rem) 62vw, 115vw" width="1280" height="897" fetchpriority="high"
+             alt="Couscous aux légumes et aux pois chiches servi dans un plat en terre cuite, avec du pain">
+      </div>
+      <div class="accueil-texte">
         <h1>Chez Nour</h1>
-        <p class="accroche">La Méditerranée mijotée à&nbsp;Colombes, comme à la maison.</p>
+        <p class="accroche">Couscous, tajines et grillades, faits maison à&nbsp;Colombes.</p>
         <div id="accueil-boutons" class="boutons">
-          <a class="bouton bouton-plein" href="#reservation">Réserver une table</a>
+          <a class="bouton bouton-terre" href="#reservation">Réserver une table</a>
           <a class="bouton bouton-contour" href="#infos" data-lien="telephone">Appeler</a>
         </div>
         <p class="statut" data-statut></p>
       </div>
-
-      <!-- Table dressée, décorative. Pour utiliser une photo à la place,
-           remplacer les images ci-dessous par une seule :
-           <img class="accueil-photo" src="images/accueil.jpg" alt="…"> -->
-      <div class="table" aria-hidden="true">
-        <img class="p-pain" src="images/plats/pain.svg" alt="" width="400" height="400">
-        <img class="p-olives" src="images/plats/olives.svg" alt="" width="400" height="400">
-        <img class="p-the" src="images/plats/the.svg" alt="" width="400" height="400">
-        <img class="p-oranges" src="images/plats/oranges.svg" alt="" width="400" height="400">
-        <img class="p-houmous" src="images/plats/houmous.svg" alt="" width="400" height="400">
-        <img class="p-couscous" src="images/plats/couscous.svg" alt="" width="400" height="400">
-      </div>
-      <div class="lumiere" aria-hidden="true"><i></i><i></i><i></i></div>
     </section>
-    <div class="frise" aria-hidden="true"></div>
 
     <noscript>
       <p class="sans-js">Activez JavaScript dans votre navigateur pour voir la carte, les horaires et le formulaire de réservation.</p>
@@ -100,42 +87,51 @@
     <section id="carte" class="section">
       <div class="largeur">
         <h2>La carte</h2>
-        <div id="carte-liste" class="carte-liste"></div>
-        <p id="carte-notes" class="carte-notes"></p>
+        <div class="carte-liste">
+          <div id="carte-liste"></div>
+          <p id="carte-notes" class="carte-notes"></p>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================== À PROPOS === -->
     <section id="maison" class="section maison">
       <div class="largeur maison-grille">
-        <img class="maison-image" src="images/salle.svg" width="800" height="600" loading="lazy"
-             alt="La salle du restaurant : trois fenêtres en arche, carreaux bleus et terracotta, deux tables dressées">
-        <div>
+        <div class="maison-texte">
           <!-- ✏️ À MODIFIER : histoire du restaurant -->
-          <h2>Nour veut dire lumière</h2>
-          <p>C’est aussi le prénom de notre grand-mère. À Sfax, sa porte restait ouverte le dimanche, et il y avait toujours une assiette de plus que d’invités.</p>
-          <p>Samia a appris à rouler la semoule avec elle. Karim, son frère, a passé dix ans dans des cuisines d’Athènes et de Marseille. En 2016, ils ont repris ensemble ce petit local de Colombes pour y réunir leurs recettes.</p>
-          <p>Ici, la carte suit le marché, les plats mijotent dès le matin, et le thé à la menthe se sert sans regarder l’heure.</p>
+          <h2>Samia en cuisine, Karim en salle</h2>
+          <p>Nour, c’était notre grand-mère. Elle tenait une petite gargote près du port de Sfax, six tables et pas de carte : on mangeait ce qu’elle avait préparé.</p>
+          <p>Nous avons ouvert à Colombes en 2016, avec ses recettes et sa couscoussière, qui sert encore. La semoule est roulée ici. Les légumes viennent du marché, trois matins par semaine.</p>
+          <p>Le vendredi, il y a du couscous au poisson. Il n’est pas sur la carte et il part vite, alors passez un coup de fil avant.</p>
         </div>
+        <img class="maison-cuisine" src="images/maison-marmites.jpg" width="960" height="640" loading="lazy"
+             alt="Deux grandes marmites fumantes dans la cuisine">
+        <img class="maison-passe" src="images/maison-dressage.jpg" width="720" height="960" loading="lazy"
+             alt="Assiettes dressées au passe avant de partir en salle">
       </div>
     </section>
 
-    <!-- ====================================================== GALERIE === -->
+    <!-- ======================================================= PHOTOS === -->
     <!-- Photos : à modifier dans js/contenu.js -->
-    <section id="galerie" class="section">
-      <div class="largeur">
-        <h2>Sur nos tables</h2>
-        <ul id="galerie-liste" class="galerie-liste" role="list"></ul>
+    <section id="galerie" class="section galerie">
+      <div class="largeur galerie-titre">
+        <h2>À table</h2>
+        <div class="fleches">
+          <button type="button" data-defiler="-1" aria-label="Photos précédentes">←</button>
+          <button type="button" data-defiler="1" aria-label="Photos suivantes">→</button>
+        </div>
       </div>
+      <ul id="galerie-liste" class="galerie-liste" role="list" tabindex="0" aria-label="Photos des plats, à faire défiler"></ul>
     </section>
 
     <!-- ============================================ HORAIRES ET ACCÈS === -->
     <!-- Horaires et adresse : à modifier dans js/contenu.js -->
     <section id="infos" class="section infos">
       <div class="largeur infos-grille">
+        <img class="infos-photo" src="images/salle.jpg" width="960" height="638" loading="lazy"
+             alt="La salle : table en bois dressée pour deux, chaises en bois">
         <div>
           <h2>Horaires</h2>
-          <p class="statut" data-statut></p>
           <table>
             <caption class="invisible">Horaires d’ouverture de la semaine</caption>
             <tbody id="horaires"></tbody>
@@ -159,8 +155,8 @@
       <div class="largeur reservation-grille">
         <div>
           <h2>Réserver une table</h2>
-          <p>Remplissez le formulaire&nbsp;: votre message s’ouvre tout prêt, il ne reste qu’à l’envoyer. Nous vous répondons pour confirmer.</p>
-          <p>Vous êtes plus de <span data-texte="personnesMax">8</span>, ou c’est pour ce soir&nbsp;? Appelez-nous au <a class="telephone" data-lien="telephone" href="#infos"><span data-texte="telephone"></span></a>.</p>
+          <p>Le formulaire prépare un SMS ou un e-mail, vous n’avez plus qu’à l’envoyer. On vous répond pour confirmer.</p>
+          <p>Pour ce soir, ou si vous êtes plus de <span data-texte="personnesMax">8</span>, appelez plutôt le <a class="telephone" data-lien="telephone" href="#infos"><span data-texte="telephone"></span></a>.</p>
         </div>
 
         <div class="reservation-carnet">
@@ -212,7 +208,6 @@
   </main>
 
   <!-- =================================================== PIED DE PAGE === -->
-  <div class="frise" aria-hidden="true"></div>
   <footer class="pied">
     <div class="largeur pied-grille">
       <p class="pied-nom" data-texte="nom">Chez Nour</p>
@@ -225,14 +220,14 @@
         <a href="mentions-legales.html">Mentions légales</a><br>
         © <span data-texte="annee"></span> <span data-texte="nom"></span>
       </p>
-      <p class="pied-demo" data-demonstration hidden>Site de démonstration&nbsp;: ce restaurant, son équipe et son adresse sont fictifs.</p>
+      <p class="pied-demo" data-demonstration hidden>Site de démonstration&nbsp;: ce restaurant, son équipe et son adresse sont fictifs, les photos sont des illustrations.</p>
     </div>
   </footer>
 
   <!-- Boutons toujours accessibles au pouce (téléphone uniquement) -->
   <div id="barre-action" class="barre-action cachee">
     <a class="bouton bouton-contour" data-lien="telephone" href="#infos">Appeler</a>
-    <a class="bouton bouton-plein" href="#reservation">Réserver</a>
+    <a class="bouton bouton-terre" href="#reservation">Réserver</a>
   </div>
 </body>
 </html>

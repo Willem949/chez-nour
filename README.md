@@ -10,9 +10,10 @@ Pour le voir, double-cliquer sur `index.html`.
 | Téléphone, e-mail, adresse, horaires, plats, prix, photos de la galerie, réseaux sociaux | `js/contenu.js` |
 | Accroche, histoire du restaurant, titre et description Google | `index.html` (chercher `À MODIFIER`) |
 | Société, SIREN, directeur de la publication | `mentions-legales.html` (chercher `À MODIFIER`) |
+| Photo d'accueil, photos de la cuisine et de la salle | dossier `images/` (garder les mêmes noms de fichiers) |
 | Couleurs et polices | `css/style.css`, bloc `:root` en haut |
-| Image affichée quand on partage le lien | `images/partage.png` (1200 × 630 px) |
-| Icône de l'onglet | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `images/logo.svg` |
+| Image affichée quand on partage le lien | `images/partage.jpg` (1200 × 630 px) |
+| Icône de l'onglet | `favicon-48.png`, `apple-touch-icon.png` |
 
 `js/site.js` fait fonctionner la page : il n'y a normalement rien à y changer.
 
@@ -25,8 +26,9 @@ Pour le voir, double-cliquer sur `index.html`.
 4. Remplacer `https://willem949.github.io/chez-nour/` par la nouvelle adresse,
    en haut de `index.html` (3 lignes).
 5. Réécrire les passages `À MODIFIER` des deux pages HTML.
-6. Remplacer les illustrations par des photos : galerie dans `js/contenu.js`,
-   salle et accueil dans `index.html`. Viser moins de 200 Ko par photo.
+6. Remplacer **toutes** les photos par celles du client : les plats montrés
+   doivent être les siens. Viser moins de 200 Ko par photo, puis adapter les
+   descriptions (`alt`) et les crédits photo de `mentions-legales.html`.
 7. Faire une réservation d'essai depuis un iPhone, un Android et un ordinateur.
 8. Vérifier les données Google sur <https://search.google.com/test/rich-results>.
 

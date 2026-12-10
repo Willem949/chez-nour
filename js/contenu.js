@@ -70,82 +70,92 @@ const CONTENU = {
 
   // ------------------------------------------------------------- La carte ---
   // Pour un plat végétarien, ajouter :  vegetarien: true
+  // « photo » est facultatif : l'image s'affiche au-dessus du titre.
   carte: [
     {
       titre: "Entrées",
       plats: [
-        { nom: "Houmous de la maison", prix: 7, vegetarien: true,
-          description: "Pois chiches, tahini, citron, huile d’olive et pain chaud" },
-        { nom: "Caviar d’aubergine fumée", prix: 7.5, vegetarien: true,
-          description: "Aubergine grillée à la flamme, ail doux, grenade" },
+        { nom: "Houmous, pain chaud", prix: 7, vegetarien: true,
+          description: "Pois chiches, tahini, citron, olives noires" },
         { nom: "Salade méchouia", prix: 7.5, vegetarien: true,
-          description: "Poivrons et tomates grillés, œuf dur, olives noires" },
-        { nom: "Brick à l’œuf et au thon", prix: 8,
-          description: "Feuille croustillante, câpres, persil, quartier de citron" },
-        { nom: "Feuilles de vigne farcies", prix: 8, vegetarien: true,
-          description: "Riz, menthe et pignons, yaourt au concombre" },
+          description: "Poivrons et tomates grillés, œuf dur, huile d’olive" },
+        { nom: "Caviar d’aubergine", prix: 7.5, vegetarien: true,
+          description: "Aubergine brûlée à la flamme, ail, grenade" },
+        { nom: "Brick à l’œuf", prix: 8,
+          description: "Thon, câpres, persil, citron" },
+        { nom: "Feuilles de vigne", prix: 8, vegetarien: true,
+          description: "Riz, menthe, pignons, yaourt au concombre" },
       ],
     },
     {
       titre: "Plats",
+      photo: { fichier: "carte-chakchouka.jpg", format: "portrait",
+               alt: "Chakchouka dans sa poêle en fonte : tomates, poivrons et deux œufs" },
       plats: [
-        { nom: "Couscous à la souris d’agneau", prix: 22.5,
-          description: "Agneau confit quatre heures, légumes du marché, pois chiches" },
-        { nom: "Couscous aux sept légumes", prix: 16, vegetarien: true,
-          description: "Semoule roulée à la main, bouillon au ras-el-hanout" },
-        { nom: "Tajine de poulet au citron confit", prix: 18.5,
-          description: "Poulet fermier, olives vertes, oignons fondants" },
-        { nom: "Dorade royale grillée", prix: 21,
-          description: "Entière, sauce chermoula, pommes de terre au four" },
-        { nom: "Keftas de bœuf au cumin", prix: 17,
-          description: "Grillées à la braise, riz aux vermicelles, sauce tahini" },
-        { nom: "Moussaka d’Athènes", prix: 16.5,
-          description: "Aubergines, bœuf mijoté, béchamel gratinée, salade verte" },
+        { nom: "Couscous aux légumes", prix: 16, vegetarien: true,
+          description: "Légumes du marché, pois chiches, oignons confits" },
+        { nom: "Couscous à l’agneau", prix: 19.5,
+          description: "Épaule mijotée, bouillon, harissa à part" },
+        { nom: "Souris d’agneau confite", prix: 23,
+          description: "Cinq heures au four, champignons, carottes, haricots verts" },
+        { nom: "Tajine de poulet", prix: 18.5,
+          description: "Citron confit, olives violettes, courgettes" },
+        { nom: "Keftas à la poêle", prix: 17,
+          description: "Bœuf, cumin et coriandre, poivrons, aubergines, tomates" },
+        { nom: "Dorade grillée", prix: 21,
+          description: "Entière, citron, pommes de terre et légumes" },
+        { nom: "Chakchouka", prix: 14, vegetarien: true,
+          description: "Tomates, poivrons, deux œufs, pain pour saucer" },
       ],
     },
     {
       titre: "Desserts",
+      photo: { fichier: "carte-the.jpg", format: "paysage",
+               alt: "Deux verres de thé à la menthe fraîche" },
       plats: [
-        { nom: "Baklavas à la pistache", prix: 6.5,
-          description: "Trois pièces, miel de fleurs et beurre clarifié" },
-        { nom: "Salade d’oranges à la cannelle", prix: 5.5,
-          description: "Fleur d’oranger, amandes effilées, menthe fraîche" },
+        { nom: "Pâtisseries au miel", prix: 6.5,
+          description: "Trois pièces, selon le jour" },
+        { nom: "Oranges à la cannelle", prix: 5.5,
+          description: "Fleur d’oranger, amandes grillées" },
         { nom: "Mouhalabieh", prix: 6,
-          description: "Crème de lait à la rose, éclats de pistache" },
+          description: "Crème de lait à la rose, pistaches" },
         { nom: "Gâteau à l’huile d’olive", prix: 6.5,
-          description: "Citron de Menton, crème fraîche" },
+          description: "Citron, crème épaisse" },
       ],
     },
     {
       titre: "Boissons",
       plats: [
-        { nom: "Thé à la menthe", prix: 3.5, description: "Servi à la théière, pignons de pin" },
-        { nom: "Citronnade maison", prix: 4.5, description: "Citron pressé, menthe, fleur d’oranger" },
-        { nom: "Jus de grenade", prix: 5.5, description: "Pressé à la commande, 25 cl" },
-        { nom: "Café turc", prix: 2.8, description: "À la cardamome" },
+        { nom: "Thé à la menthe", prix: 3.5, description: "Menthe fraîche, pignons" },
+        { nom: "Citronnade", prix: 4.5, description: "Citrons pressés le matin" },
+        { nom: "Jus de grenade", prix: 5.5, description: "25 cl, pressé à la commande" },
+        { nom: "Café turc", prix: 2.8, description: "Avec ou sans cardamome" },
         { nom: "Eau minérale", prix: 4, description: "Plate ou gazeuse, 75 cl" },
       ],
     },
   ],
 
   notesCarte: [
-    "Prix nets en euros, service compris.",
+    "(v) Plat végétarien.",
+    "Prix nets, service compris.",
     "Viandes d’origine française.",
-    "La liste des allergènes est disponible sur demande.",
+    "Allergènes : demandez-nous la liste.",
   ],
 
 
-  // -------------------------------------------------------------- Galerie ---
-  // Pour mettre une vraie photo : la déposer dans images/galerie/ puis changer
-  // le nom du fichier ici (ex. "couscous.jpg"). Idéal : 1200 × 900 px, < 200 Ko.
-  // « alt » décrit l'image aux personnes aveugles et à Google.
-  // La première image est affichée en grand. Prévoir 6 images.
+  // --------------------------------------------- Photos (bande à défiler) ---
+  // Pour changer une photo : la déposer dans images/galerie/ puis écrire son
+  // nom ici. Idéal : 1000 px de large environ et moins de 200 Ko.
+  // format : "paysage" (3:2) ou "portrait" (4:5).
+  // « alt » décrit la photo aux personnes aveugles et à Google.
   galerie: [
-    { fichier: "couscous.svg",  legende: "Le couscous à l’agneau",  alt: "Assiette de couscous garnie d’agneau, de carottes, de courgettes et de pois chiches" },
-    { fichier: "the-menthe.svg", legende: "Le thé à la menthe",     alt: "Trois verres de thé à la menthe sur un plateau en laiton" },
-    { fichier: "dorade.svg",    legende: "La dorade grillée",       alt: "Dorade entière grillée, servie avec des rondelles de citron" },
-    { fichier: "mezze.svg",     legende: "Houmous, olives et pain", alt: "Table de mezzés avec houmous, bol d’olives et pain rond" },
-    { fichier: "oranges.svg",   legende: "Les oranges à la cannelle", alt: "Rondelles d’oranges à la cannelle dans une assiette bleue" },
-    { fichier: "baklava.svg",   legende: "Les baklavas",            alt: "Baklavas à la pistache disposés en rosace" },
+    { fichier: "keftas.jpg",      format: "paysage",  legende: "Keftas à la poêle",       alt: "Keftas grillées dans une grande poêle avec poivrons, tomates et aubergines" },
+    { fichier: "houmous.jpg",     format: "portrait", legende: "Houmous, pois chiches et paprika", alt: "Assiette de houmous sur une table en bois, avec du pain" },
+    { fichier: "agneau.jpg",      format: "paysage",  legende: "Souris d’agneau confite", alt: "Souris d’agneau confites, champignons, carottes et haricots verts" },
+    { fichier: "tajine.jpg",      format: "paysage",  legende: "Tajine",                  alt: "Tajine aux courgettes, carottes et olives dans son plat en terre" },
+    { fichier: "olives.jpg",      format: "portrait", legende: "Olives marinées",         alt: "Olives vertes et violettes marinées" },
+    { fichier: "patisseries.jpg", format: "paysage",  legende: "Pâtisseries au miel",     alt: "Grand plateau de petites pâtisseries orientales" },
+    { fichier: "dorade.jpg",      format: "paysage",  legende: "Dorade grillée",          alt: "Dorade grillée au citron, pommes de terre et légumes" },
+    { fichier: "braise.jpg",      format: "paysage",  legende: "Au feu de bois",          alt: "Pièce de viande sur une grille, devant les braises" },
   ],
 };

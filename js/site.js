@@ -5,7 +5,7 @@
    1. Petits outils           5. Horaires et « ouvert / fermé »
    2. Coordonnées             6. Formulaire de réservation
    3. La carte                7. Menu mobile et barre d'action
-   4. Galerie                 8. Données Schema.org pour Google
+   4. Photos                  8. Données Schema.org pour Google
    ========================================================================== */
 (() => {
   "use strict";
@@ -125,20 +125,26 @@
 
   const creerPlat = (plat) =>
     creer("li", { class: "plat" },
-      creer("div", { class: "plat-ligne" },
-        creer("h4", {}, plat.nom),
-        creer("span", { class: "plat-points", "aria-hidden": "true" }),
-        creer("span", { class: "plat-prix" }, formaterPrix(plat.prix))
+      creer("h4", {},
+        plat.nom,
+        plat.vegetarien
+          ? creer("abbr", { title: "Plat végétarien" }, "\u00a0(v)")
+          : null
       ),
-      creer("p", {},
-        plat.description,
-        plat.vegetarien ? creer("span", { class: "plat-vegetarien" }, "Végétarien") : null
-      )
+      creer("span", { class: "plat-prix" }, formaterPrix(plat.prix)),
+      creer("p", {}, plat.description)
     );
 
+  const creerPhoto = ({ fichier, format, alt }, dossier) =>
+    creer("img", {
+      class: `photo ${format}`, loading: "lazy", decoding: "async",
+      src: `images/${dossier}${fichier}`, alt,
+    });
+
   $("#carte-liste")?.append(
-    ...C.carte.map(({ titre, plats }) =>
+    ...C.carte.map(({ titre, plats, photo }) =>
       creer("section", { class: "categorie" },
+        photo ? creerPhoto(photo, "") : null,
         creer("h3", {}, titre),
         creer("ul", { role: "list" }, ...plats.map(creerPlat))
       )
@@ -147,18 +153,34 @@
   $("#carte-notes")?.append(C.notesCarte.join(" "));
 
 
-  /* ------------------------------------------------------------ 4. Galerie */
+  /* ------------------------------------------------------------ 4. Photos */
 
-  $("#galerie-liste")?.append(
-    ...C.galerie.map(({ fichier, legende, alt }) =>
-      creer("li", {},
-        creer("figure", {},
-          creer("img", { loading: "lazy", decoding: "async", src: `images/galerie/${fichier}`, alt, width: 800, height: 600 }),
-          creer("figcaption", {}, legende)
+  const bande = $("#galerie-liste");
+  if (bande) {
+    bande.append(
+      ...C.galerie.map((photo) =>
+        creer("li", {},
+          creer("figure", {},
+            creerPhoto(photo, "galerie/"),
+            creer("figcaption", {}, photo.legende)
+          )
         )
       )
-    )
-  );
+    );
+    // Flèches (ordinateur) ; sur téléphone, on fait glisser avec le doigt.
+    $$("[data-defiler]").forEach((bouton) =>
+      bouton.addEventListener("click", () =>
+        bande.scrollBy({ left: Number(bouton.dataset.defiler) * bande.clientWidth * 0.7, behavior: "smooth" })
+      )
+    );
+    const majFleches = () => {
+      const [precedent, suivant] = $$("[data-defiler]");
+      precedent.disabled = bande.scrollLeft < 5;
+      suivant.disabled = bande.scrollLeft + bande.clientWidth > bande.scrollWidth - 5;
+    };
+    bande.addEventListener("scroll", majFleches, { passive: true });
+    majFleches();
+  }
 
 
   /* ---------------------------------- 5. Horaires et « ouvert / fermé » */
