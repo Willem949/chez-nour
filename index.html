@@ -4,30 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-  <!-- ✏️ À MODIFIER : titre et description affichés dans Google.
+  <!-- À MODIFIER : titre et description affichés dans Google.
        Titre : 60 caractères maximum, avec le type de cuisine et la ville.
        Description : 155 caractères maximum. -->
-  <title>Chez Nour | Restaurant méditerranéen à Colombes (92)</title>
-  <meta name="description" content="Couscous, tajines, mezzés et grillades faits maison au centre de Colombes (92). Consultez la carte et réservez votre table par SMS ou e-mail.">
+  <title>Chez Nour | Restaurant libanais à Colombes (92)</title>
+  <meta name="description" content="Cuisine libanaise à Colombes (92) : mezzés, grillades à la braise et knafé, faits maison. Consultez la carte et réservez par SMS ou e-mail.">
 
-  <!-- ✏️ À MODIFIER : adresse du site (3 lignes : canonical, og:url, og:image)
+  <!-- À MODIFIER : adresse du site (3 lignes : canonical, og:url, og:image)
        et aperçu affiché quand on partage le lien sur WhatsApp, Facebook… -->
   <link rel="canonical" href="https://willem949.github.io/chez-nour/">
   <meta property="og:url" content="https://willem949.github.io/chez-nour/">
   <meta property="og:image" content="https://willem949.github.io/chez-nour/images/partage.jpg">
-  <meta property="og:title" content="Chez Nour, restaurant méditerranéen à Colombes">
-  <meta property="og:description" content="Couscous, tajines, mezzés et grillades faits maison. Réservez votre table.">
+  <meta property="og:title" content="Chez Nour, restaurant libanais à Colombes">
+  <meta property="og:description" content="Mezzés, grillades à la braise et knafé. Réservez votre table.">
   <meta property="og:type" content="restaurant.restaurant">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="theme-color" content="#fbf6ec">
+  <meta name="theme-color" content="#2a0b12">
   <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <link rel="preload" href="fonts/sorts-mill-goudy-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/rakkas-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 
@@ -49,7 +49,7 @@
       </button>
       <nav id="menu" class="menu" aria-label="Menu principal">
         <a href="#carte">La carte</a>
-        <a href="#maison">Qui sommes-nous</a>
+        <a href="#maison">La maison</a>
         <a href="#galerie">Photos</a>
         <a href="#infos">Horaires et accès</a>
         <a class="menu-reserver" href="#reservation">Réserver</a>
@@ -61,15 +61,15 @@
 
     <!-- ====================================================== ACCUEIL === -->
     <section id="accueil" class="accueil">
-      <!-- ✏️ À MODIFIER : photo principale, nom et phrase d'accroche -->
+      <!-- À MODIFIER : photo principale, nom et phrase d'accroche -->
       <div class="accueil-photo">
-        <img src="images/accueil.jpg" srcset="images/accueil-800.jpg 800w, images/accueil.jpg 1280w"
-             sizes="(min-width: 52rem) 62vw, 115vw" width="1280" height="897" fetchpriority="high"
-             alt="Couscous aux légumes et aux pois chiches servi dans un plat en terre cuite, avec du pain">
+        <img src="images/lampes.jpg" width="1300" height="1950" fetchpriority="high"
+             alt="Des lampes en mosaïque de verre allumées, rouges, bleues et dorées">
       </div>
+      <p class="accueil-arabe" lang="ar" dir="rtl" aria-hidden="true">نور</p>
       <div class="accueil-texte">
         <h1>Chez Nour</h1>
-        <p class="accroche">Couscous, tajines et grillades, faits maison à&nbsp;Colombes.</p>
+        <p class="accroche">Nour veut dire lumière. Ici, elle tombe sur des mezzés, des grillades à la braise et du pain chaud.</p>
         <div id="accueil-boutons" class="boutons">
           <a class="bouton bouton-terre" href="#reservation">Réserver une table</a>
           <a class="bouton bouton-contour" href="#infos" data-lien="telephone">Appeler</a>
@@ -77,6 +77,12 @@
         <p class="statut" data-statut></p>
       </div>
     </section>
+
+    <figure class="mezzes">
+      <img src="images/mezzes.jpg" width="2000" height="1410" loading="lazy"
+           alt="Table de mezzés vue de près : houmous aux pois chiches, concombres, olives, cornichons, navets roses et herbes fraîches">
+      <figcaption>On pose tout au milieu et on partage.</figcaption>
+    </figure>
 
     <noscript>
       <p class="sans-js">Activez JavaScript dans votre navigateur pour voir la carte, les horaires et le formulaire de réservation.</p>
@@ -97,17 +103,15 @@
     <!-- ===================================================== À PROPOS === -->
     <section id="maison" class="section maison">
       <div class="largeur maison-grille">
+        <img class="maison-faience" src="images/faience.jpg" width="1100" height="1031" loading="lazy"
+             alt="Panneau ancien de carreaux de faïence bleus et blancs à motifs de fleurs">
         <div class="maison-texte">
-          <!-- ✏️ À MODIFIER : histoire du restaurant -->
-          <h2>Samia en cuisine, Karim en salle</h2>
-          <p>Nour, c’était notre grand-mère. Elle tenait une petite gargote près du port de Sfax, six tables et pas de carte : on mangeait ce qu’elle avait préparé.</p>
-          <p>Nous avons ouvert à Colombes en 2016, avec ses recettes et sa couscoussière, qui sert encore. La semoule est roulée ici. Les légumes viennent du marché, trois matins par semaine.</p>
-          <p>Le vendredi, il y a du couscous au poisson. Il n’est pas sur la carte et il part vite, alors passez un coup de fil avant.</p>
+          <!-- À MODIFIER : histoire du restaurant -->
+          <h2>La lampe de Nour</h2>
+          <p>Nour, c’était notre grand-mère. À Saïda, au sud du Liban, elle laissait une lampe allumée au-dessus de la porte tant que quelqu’un n’avait pas mangé. Elle restait donc allumée à peu près tout le temps.</p>
+          <p>Nous avons ouvert à Colombes en 2016. Samia est en cuisine, avec ses recettes et son mortier. Karim est en salle et remet du pain avant que vous le demandiez.</p>
+          <p>Le samedi, il y a du baklawa tout juste sorti du four. Il part vite.</p>
         </div>
-        <img class="maison-cuisine" src="images/maison-marmites.jpg" width="960" height="640" loading="lazy"
-             alt="Deux grandes marmites fumantes dans la cuisine">
-        <img class="maison-passe" src="images/maison-dressage.jpg" width="720" height="960" loading="lazy"
-             alt="Assiettes dressées au passe avant de partir en salle">
       </div>
     </section>
 
@@ -115,7 +119,7 @@
     <!-- Photos : à modifier dans js/contenu.js -->
     <section id="galerie" class="section galerie">
       <div class="largeur galerie-titre">
-        <h2>À table</h2>
+        <h2>Ça sent bon jusque dans la rue</h2>
         <div class="fleches">
           <button type="button" data-defiler="-1" aria-label="Photos précédentes">←</button>
           <button type="button" data-defiler="1" aria-label="Photos suivantes">→</button>
@@ -128,8 +132,8 @@
     <!-- Horaires et adresse : à modifier dans js/contenu.js -->
     <section id="infos" class="section infos">
       <div class="largeur infos-grille">
-        <img class="infos-photo" src="images/salle.jpg" width="960" height="638" loading="lazy"
-             alt="La salle : table en bois dressée pour deux, chaises en bois">
+        <img class="infos-photo" src="images/salle-lampes.jpg" width="1600" height="1066" loading="lazy"
+             alt="Des dizaines de lampes en verre et en métal ajouré suspendues au plafond">
         <div>
           <h2>Horaires</h2>
           <table>

@@ -70,66 +70,80 @@ const CONTENU = {
 
   // ------------------------------------------------------------- La carte ---
   // Pour un plat végétarien, ajouter :  vegetarien: true
-  // « photo » est facultatif : l'image s'affiche au-dessus du titre.
+  // « arabe » et « photo » sont facultatifs.
   carte: [
     {
-      titre: "Entrées",
+      titre: "Mezzés", arabe: "مازة",
+      photo: { fichier: "carte-falafels.jpg", format: "paysage",
+               alt: "Assiette de falafels dorés avec une salade de concombre et de tomate" },
       plats: [
-        { nom: "Houmous, pain chaud", prix: 7, vegetarien: true,
-          description: "Pois chiches, tahini, citron, olives noires" },
-        { nom: "Salade méchouia", prix: 7.5, vegetarien: true,
-          description: "Poivrons et tomates grillés, œuf dur, huile d’olive" },
-        { nom: "Caviar d’aubergine", prix: 7.5, vegetarien: true,
-          description: "Aubergine brûlée à la flamme, ail, grenade" },
-        { nom: "Brick à l’œuf", prix: 8,
-          description: "Thon, câpres, persil, citron" },
-        { nom: "Feuilles de vigne", prix: 8, vegetarien: true,
-          description: "Riz, menthe, pignons, yaourt au concombre" },
+        { nom: "Houmous", prix: 7, vegetarien: true,
+          description: "Pois chiches entiers, tahini, citron, beaucoup d’huile d’olive" },
+        { nom: "Moutabal", prix: 7.5, vegetarien: true,
+          description: "Aubergine brûlée à la flamme, tahini, grenade" },
+        { nom: "Taboulé", prix: 8, vegetarien: true,
+          description: "Le vrai : du persil, encore du persil, un peu de boulgour" },
+        { nom: "Fattouche", prix: 8.5, vegetarien: true,
+          description: "Salade croquante, pain frit, sumac, mélasse de grenade" },
+        { nom: "Labné au zaatar", prix: 6.5, vegetarien: true,
+          description: "Yaourt égoutté une nuit, thym sauvage, sésame" },
+        { nom: "Falafels", prix: 7.5, vegetarien: true,
+          description: "Les six, frits à la commande, sauce tarator" },
+        { nom: "Kebbés", prix: 8.5,
+          description: "Les quatre, bœuf, boulgour et pignons" },
+        { nom: "La table de mezzés", prix: 34,
+          description: "Pour deux : huit petits plats et le pain qui va avec" },
       ],
     },
     {
-      titre: "Plats",
-      photo: { fichier: "carte-chakchouka.jpg", format: "portrait",
-               alt: "Chakchouka dans sa poêle en fonte : tomates, poivrons et deux œufs" },
+      titre: "Sur la braise", arabe: "مشاوي",
+      photo: { fichier: "carte-braise.jpg", format: "paysage",
+               alt: "Longues brochettes de kafta qui fument au-dessus des braises" },
       plats: [
-        { nom: "Couscous aux légumes", prix: 16, vegetarien: true,
-          description: "Légumes du marché, pois chiches, oignons confits" },
-        { nom: "Couscous à l’agneau", prix: 19.5,
-          description: "Épaule mijotée, bouillon, harissa à part" },
-        { nom: "Souris d’agneau confite", prix: 23,
-          description: "Cinq heures au four, champignons, carottes, haricots verts" },
-        { nom: "Tajine de poulet", prix: 18.5,
-          description: "Citron confit, olives violettes, courgettes" },
-        { nom: "Keftas à la poêle", prix: 17,
-          description: "Bœuf, cumin et coriandre, poivrons, aubergines, tomates" },
-        { nom: "Dorade grillée", prix: 21,
-          description: "Entière, citron, pommes de terre et légumes" },
-        { nom: "Chakchouka", prix: 14, vegetarien: true,
-          description: "Tomates, poivrons, deux œufs, pain pour saucer" },
+        { nom: "Kafta", prix: 17,
+          description: "Bœuf et agneau hachés, persil, oignon, sept épices" },
+        { nom: "Chich taouk", prix: 17.5,
+          description: "Poulet mariné au citron et à l’ail, crème d’ail toum" },
+        { nom: "Brochettes d’agneau", prix: 21,
+          description: "Gigot, sumac, tomates et oignons grillés" },
+        { nom: "Grillades mélangées", prix: 24,
+          description: "Une de chaque, riz aux vermicelles" },
+        { nom: "Chou-fleur entier", prix: 14, vegetarien: true,
+          description: "Rôti, tahini, grenade, coriandre" },
       ],
     },
     {
-      titre: "Desserts",
-      photo: { fichier: "carte-the.jpg", format: "paysage",
-               alt: "Deux verres de thé à la menthe fraîche" },
+      titre: "À la marmite", arabe: "طبخات",
       plats: [
-        { nom: "Pâtisseries au miel", prix: 6.5,
-          description: "Trois pièces, selon le jour" },
-        { nom: "Oranges à la cannelle", prix: 5.5,
-          description: "Fleur d’oranger, amandes grillées" },
+        { nom: "Maqloubé", prix: 18,
+          description: "Riz, aubergine et agneau, retournés dans l’assiette" },
+        { nom: "Moussaka du Liban", prix: 14, vegetarien: true,
+          description: "Aubergine, pois chiches et tomate, servie tiède" },
+        { nom: "Daoud bacha", prix: 16.5,
+          description: "Boulettes de bœuf, tomate, pignons, mélasse de grenade" },
+      ],
+    },
+    {
+      titre: "Desserts", arabe: "حلويات",
+      photo: { fichier: "carte-knafe.jpg", format: "paysage",
+               alt: "Part de knafé au fromage fondant, couverte de pistaches et de sirop" },
+      plats: [
+        { nom: "Knafé", prix: 7.5,
+          description: "Servi chaud : fromage fondant, cheveux d’ange, pistache" },
+        { nom: "Baklawas", prix: 6.5,
+          description: "Quatre pièces, pistache et noix" },
         { nom: "Mouhalabieh", prix: 6,
-          description: "Crème de lait à la rose, pistaches" },
-        { nom: "Gâteau à l’huile d’olive", prix: 6.5,
-          description: "Citron, crème épaisse" },
+          description: "Crème de lait à la fleur d’oranger" },
       ],
     },
     {
-      titre: "Boissons",
+      titre: "À boire", arabe: "مشروبات",
       plats: [
-        { nom: "Thé à la menthe", prix: 3.5, description: "Menthe fraîche, pignons" },
-        { nom: "Citronnade", prix: 4.5, description: "Citrons pressés le matin" },
-        { nom: "Jus de grenade", prix: 5.5, description: "25 cl, pressé à la commande" },
-        { nom: "Café turc", prix: 2.8, description: "Avec ou sans cardamome" },
+        { nom: "Citronnade de Saïda", prix: 4.5, description: "Citron pressé, fleur d’oranger, menthe" },
+        { nom: "Jallab", prix: 5, description: "Datte, raisin, eau de rose, pignons" },
+        { nom: "Ayran", prix: 3.5, description: "Yaourt salé, bien frais" },
+        { nom: "Café à la cardamome", prix: 2.8, description: "Bouilli trois fois, dans sa rakwé" },
+        { nom: "Café blanc", prix: 3, description: "Sans café : eau chaude et fleur d’oranger" },
         { nom: "Eau minérale", prix: 4, description: "Plate ou gazeuse, 75 cl" },
       ],
     },
@@ -143,19 +157,16 @@ const CONTENU = {
   ],
 
 
-  // --------------------------------------------- Photos (bande à défiler) ---
+  // -------------------------------------------------------------- Photos ---
   // Pour changer une photo : la déposer dans images/galerie/ puis écrire son
-  // nom ici. Idéal : 1000 px de large environ et moins de 200 Ko.
-  // format : "paysage" (3:2) ou "portrait" (4:5).
-  // « alt » décrit la photo aux personnes aveugles et à Google.
+  // nom ici. « format » : "paysage" ou "portrait". « alt » décrit l'image aux
+  // personnes aveugles et à Google.
   galerie: [
-    { fichier: "keftas.jpg",      format: "paysage",  legende: "Keftas à la poêle",       alt: "Keftas grillées dans une grande poêle avec poivrons, tomates et aubergines" },
-    { fichier: "houmous.jpg",     format: "portrait", legende: "Houmous, pois chiches et paprika", alt: "Assiette de houmous sur une table en bois, avec du pain" },
-    { fichier: "agneau.jpg",      format: "paysage",  legende: "Souris d’agneau confite", alt: "Souris d’agneau confites, champignons, carottes et haricots verts" },
-    { fichier: "tajine.jpg",      format: "paysage",  legende: "Tajine",                  alt: "Tajine aux courgettes, carottes et olives dans son plat en terre" },
-    { fichier: "olives.jpg",      format: "portrait", legende: "Olives marinées",         alt: "Olives vertes et violettes marinées" },
-    { fichier: "patisseries.jpg", format: "paysage",  legende: "Pâtisseries au miel",     alt: "Grand plateau de petites pâtisseries orientales" },
-    { fichier: "dorade.jpg",      format: "paysage",  legende: "Dorade grillée",          alt: "Dorade grillée au citron, pommes de terre et légumes" },
-    { fichier: "braise.jpg",      format: "paysage",  legende: "Au feu de bois",          alt: "Pièce de viande sur une grille, devant les braises" },
+    { fichier: "houmous.jpg",  format: "portrait", legende: "Le houmous, encore tiède", alt: "Assiette de houmous aux pois chiches et au persil, noyée d’huile d’olive" },
+    { fichier: "kafta.jpg",    format: "paysage",  legende: "La kafta", alt: "Gros plan sur des brochettes de kafta grillées" },
+    { fichier: "taboule.jpg",  format: "paysage",  legende: "Le taboulé, très vert", alt: "Grand bol de taboulé au persil et à la tomate" },
+    { fichier: "poulet.jpg",   format: "portrait", legende: "Le poulet, avant le service", alt: "Rangée de brochettes de poulet mariné sur la grille" },
+    { fichier: "agneau.jpg",   format: "paysage",  legende: "L’agneau et ses sauces", alt: "Brochettes d’agneau grillées avec houmous et yaourt au paprika" },
+    { fichier: "baklawas.jpg", format: "paysage",  legende: "Les baklawas du samedi", alt: "Plateaux de baklawas à la pistache" },
   ],
 };

@@ -142,10 +142,10 @@
     });
 
   $("#carte-liste")?.append(
-    ...C.carte.map(({ titre, plats, photo }) =>
+    ...C.carte.map(({ titre, arabe, plats, photo }) =>
       creer("section", { class: "categorie" },
         photo ? creerPhoto(photo, "") : null,
-        creer("h3", {}, titre),
+        creer("h3", {}, titre, arabe ? creer("span", { lang: "ar", dir: "rtl" }, arabe) : null),
         creer("ul", { role: "list" }, ...plats.map(creerPlat))
       )
     )
@@ -439,7 +439,7 @@
       telephone: numeroInternational(C.telephone),
       email: C.email || undefined,
       priceRange: "€€",
-      servesCuisine: ["Méditerranéenne", "Orientale"],
+      servesCuisine: ["Libanaise", "Moyen-orientale"],
       acceptsReservations: true,
       hasMap: lienMaps,
       address: {

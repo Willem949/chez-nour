@@ -7,16 +7,17 @@
 /* ----------------------------------------------------------------- Polices
    Google Fonts hébergées avec le site : plus rapide, et aucune donnée de
    visiteur n'est transmise à Google. */
+/* Rakkas : lettres d'affiche, dessinées pour l'arabe et le latin */
 @font-face {
-  font-family: "Sorts Mill Goudy";
-  src: url("../fonts/sorts-mill-goudy-400.woff2") format("woff2");
+  font-family: "Rakkas";
+  src: url("../fonts/rakkas-latin.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
-  font-family: "Sorts Mill Goudy";
-  src: url("../fonts/sorts-mill-goudy-400-italic.woff2") format("woff2");
-  font-style: italic;
+  font-family: "Rakkas";
+  src: url("../fonts/rakkas-arabic.woff2") format("woff2");
   font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFC;
 }
 @font-face {
   font-family: "Alegreya Sans";
@@ -31,18 +32,19 @@
   font-display: swap;
 }
 
-/* ------------------------------------------- ✏️ Couleurs et réglages -----
+/* ------------------------------------------- Couleurs et réglages -----
    Changer ces valeurs suffit pour donner une autre ambiance au site. */
 :root {
-  --terracotta: #a5432a;
-  --brique: #74291a;        /* terracotta foncé : survols */
-  --creme: #fbf6ec;
-  --sable: #f1e6d3;
-  --encre: #2b211b;         /* texte principal, pied de page */
-  --encre-douce: #67574b;   /* texte secondaire */
-  --erreur: #a3150f;
+  --nuit: #2a0b12;          /* fond principal */
+  --grenat: #4c0f20;        /* fond de « La maison » */
+  --safran: #f6ae3a;        /* titres, boutons */
+  --safran-vif: #ffc866;    /* survols */
+  --clair: #fff3e2;         /* texte sur fond sombre */
+  --clair-doux: #dcb9ad;    /* texte secondaire */
+  --encre: #2a0b12;         /* texte sur fond safran ou blanc */
+  --erreur: #ffb3a1;
 
-  --titre: "Sorts Mill Goudy", "Goudy Old Style", Garamond, Georgia, serif;
+  --titre: "Rakkas", "Cooper Black", Georgia, serif;
   --texte: "Alegreya Sans", "Gill Sans", Calibri, sans-serif;
 
   --entete: 4rem;           /* hauteur de l'en-tête */
@@ -53,7 +55,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: var(--entete);
   -webkit-text-size-adjust: 100%;
@@ -61,8 +63,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--creme);
-  color: var(--encre);
+  background: var(--nuit);
+  color: var(--clair);
   font: 400 1.1875rem/1.5 var(--texte);
   font-variant-numeric: lining-nums;
   overflow-x: clip;
@@ -75,19 +77,18 @@ a { color: inherit; text-underline-offset: 0.2em; }
 address { font-style: normal; }
 
 h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.1; }
-h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
+h2 { color: var(--safran); font-size: clamp(2.5rem, 1.9rem + 2.6vw, 4.25rem); text-wrap: balance; }
 
 /* L'attribut « hidden » doit toujours l'emporter */
 [hidden] { display: none !important; }
 
-:focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; }
-.maison :focus-visible, .pied :focus-visible { outline-color: var(--creme); }
+:focus-visible { outline: 3px solid var(--safran-vif); outline-offset: 3px; }
 
 .largeur { width: min(100% - 2.5rem, 74rem); margin-inline: auto; }
 .section { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem); }
 
 /* Photos de la carte et de la bande : recadrées au bon format */
-.photo { width: 100%; object-fit: cover; background: var(--sable); }
+.photo { width: 100%; object-fit: cover; background: var(--grenat); }
 .photo.paysage { aspect-ratio: 3 / 2; }
 .photo.portrait { aspect-ratio: 4 / 5; }
 
@@ -106,7 +107,8 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
   left: 0.5rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: var(--creme);
+  background: var(--safran);
+  color: var(--encre);
   border-radius: var(--arrondi);
   transform: translateY(-200%);
 }
@@ -127,24 +129,24 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
-.bouton-terre { background: var(--terracotta); color: #fff; }
+.bouton-terre { background: var(--safran); color: var(--encre); }
 .bouton-contour,
-.bouton-contour-terre { border-color: currentColor; background: none; color: var(--encre); }
+.bouton-contour-terre { border-color: currentColor; background: none; color: var(--clair); }
 
 @media (hover: hover) {
-  .bouton-terre:hover { background: var(--brique); }
-  .bouton-contour:hover, .bouton-contour-terre:hover { background: var(--encre); color: var(--creme); }
+  .bouton-terre:hover { background: var(--safran-vif); }
+  .bouton-contour:hover, .bouton-contour-terre:hover { background: var(--clair); color: var(--encre); }
 }
 
 /* ----------------------------------------------------------------- En-tête */
-.entete { position: sticky; top: 0; z-index: 20; background: var(--creme); }
+.entete { position: sticky; top: 0; z-index: 20; background: var(--nuit); }
 .entete-ligne {
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: var(--entete);
 }
-.logo { font: italic 400 1.75rem/1 var(--titre); text-decoration: none; }
+.logo { color: var(--safran); font: 400 1.75rem/1 var(--titre); text-decoration: none; }
 .bouton-menu,
 .retour {
   display: flex;
@@ -178,8 +180,8 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
   inset: 100% 0 auto;
   display: none;
   padding: 0.25rem 1.25rem 1.5rem;
-  background: var(--creme);
-  box-shadow: 0 1rem 1.5rem -1rem rgb(43 33 27 / 0.35);
+  background: var(--nuit);
+  box-shadow: 0 1rem 1.5rem rgb(0 0 0 / 0.4);
 }
 .menu.ouvert { display: grid; }
 .menu a { padding-block: 0.625rem; font: 400 1.5rem/1.3 var(--titre); text-decoration: none; }
@@ -196,81 +198,133 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
   }
   .menu a { font: 400 1.125rem/1.3 var(--texte); }
   .menu a:hover { text-decoration: underline; }
-  .menu .menu-reserver { color: var(--terracotta); font-weight: 700; }
+  .menu .menu-reserver { color: var(--safran); font-weight: 700; }
 }
 
 /* ----------------------------------------------------------------- Accueil */
-.accueil-photo { height: 50svh; min-height: 18rem; overflow: hidden; background: var(--sable); }
+.accueil { position: relative; overflow: hidden; }
+.accueil-photo { height: calc(100svh - var(--entete)); min-height: 34rem; max-height: 52rem; }
 .accueil-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 45% 60%;
-  animation: approcher 14s ease-out both;
+  object-position: 50% 55%;
+  animation: lueur 7s ease-in-out infinite alternate;
 }
-/* La photo s'approche très lentement, une seule fois */
-@keyframes approcher {
-  from { transform: scale(1.09); }
-  to   { transform: none; }
+/* Les lampes vacillent doucement */
+@keyframes lueur {
+  0%   { filter: brightness(0.86); }
+  35%  { filter: brightness(1.02); }
+  55%  { filter: brightness(0.94); }
+  100% { filter: brightness(1.08); }
 }
-.accueil-texte { padding: 1.5rem 1.25rem 1rem; }
-.accueil h1 { font-size: clamp(3.5rem, 2.2rem + 6vw, 7rem); line-height: 0.95; letter-spacing: -0.015em; }
-.accroche { max-width: 25ch; margin-top: 0.75rem; font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem); line-height: 1.3; }
-.boutons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.375rem; }
-.statut { min-height: 1.5em; margin-top: 1rem; color: var(--encre-douce); }
+.accueil-texte {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 9rem 1.25rem 1.5rem;
+  background: linear-gradient(transparent, rgb(42 11 18 / 0.86) 38%, var(--nuit) 88%);
+}
+.accueil-arabe { display: none; }
+.accueil h1 { color: var(--safran); font-size: clamp(4.25rem, 22vw, 7rem); line-height: 0.85; }
+.accroche { max-width: 32ch; margin-top: 0.75rem; font-size: 1.3125rem; line-height: 1.35; text-wrap: pretty; }
+.boutons { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.statut { min-height: 1.5em; margin-top: 0.75rem; color: var(--clair-doux); }
 
 @media (min-width: 52rem) {
   .accueil {
     display: grid;
-    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
     height: calc(100svh - var(--entete));
-    min-height: 32rem;
-    max-height: 52rem;
+    min-height: 36rem;
+    max-height: 56rem;
   }
-  .accueil-photo { order: 2; height: auto; min-height: 0; }
+  .accueil-photo { grid-area: 1 / 2; height: auto; min-height: 0; max-height: none; }
   .accueil-texte {
+    position: relative;
+    grid-area: 1 / 1;
     align-self: end;
-    padding: 2rem 2rem 4rem max(1.25rem, 50vw - 37rem);
+    padding: 0 2rem 3rem max(1.25rem, 50vw - 37rem);
+    background: none;
   }
-  .accroche { margin-top: 1.25rem; }
-  .boutons { margin-top: 2rem; }
+  .accueil h1 { font-size: clamp(5rem, 9.2vw, 9.5rem); white-space: nowrap; }
+  .accroche { margin-top: 1rem; font-size: 1.5rem; }
+  /* « Nour », lumière, en arabe : déborde sur la photo */
+  .accueil-arabe {
+    position: absolute;
+    top: 0;
+    left: max(1.25rem, 50vw - 37rem);
+    z-index: 1;
+    display: block;
+    color: #7c1c33;
+    font: 400 min(27vw, 44vh)/1.3 var(--titre);
+    pointer-events: none;
+  }
+}
+
+/* Grande table de mezzés, bord à bord */
+.mezzes { position: relative; }
+.mezzes img { width: 100%; height: clamp(22rem, 62vw, 46rem); object-fit: cover; object-position: 60% 60%; }
+.mezzes figcaption {
+  padding: 1rem 1.25rem 0;
+  color: var(--safran);
+  font: 400 clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem)/1.1 var(--titre);
+}
+@media (min-width: 52rem) {
+  .mezzes figcaption {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 1.25rem 2rem 0.25rem max(1.25rem, 50vw - 37rem);
+    background: var(--nuit);
+  }
 }
 
 /* ---------------------------------------------------------------- La carte */
 .carte-liste { margin-top: 2rem; }
 .categorie { margin-bottom: 3rem; }
 .categorie .photo { margin-bottom: 2rem; }
-.categorie h3 { color: var(--terracotta); font-size: 2rem; font-style: italic; }
+.categorie h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 2px solid var(--safran);
+  color: var(--safran);
+  font-size: 2.25rem;
+}
 
 /* Nom et prix sur la première ligne, description dessous */
 .plat { display: grid; grid-template-columns: 1fr auto; column-gap: 1.5rem; margin-top: 1.125rem; }
 .plat h4 { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
-.plat abbr { color: var(--encre-douce); font-weight: 400; text-decoration: none; }
-.plat-prix { font-size: 1.25rem; line-height: 1.3; white-space: nowrap; }
-.plat p { color: var(--encre-douce); line-height: 1.4; }
-.carte-notes { max-width: 40ch; color: var(--encre-douce); }
+.plat abbr { color: var(--clair-doux); font-weight: 400; text-decoration: none; }
+.plat-prix { color: var(--safran); font-size: 1.25rem; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.plat p { color: var(--clair-doux); line-height: 1.4; }
+.carte-notes { max-width: 40ch; color: var(--clair-doux); }
 
 /* Deux colonnes remplies à la suite, comme une carte pliée en deux */
 @media (min-width: 52rem) {
   .carte-liste { columns: 2; column-gap: clamp(3rem, 8vw, 7.5rem); margin-top: 3rem; }
   .categorie { break-inside: avoid; margin-bottom: 3.5rem; }
-  .categorie .photo { aspect-ratio: 1; }
+  .categorie .photo { aspect-ratio: 4 / 3; }
 }
 
-/* --------------------------------------------------------- Qui sommes-nous */
-.maison { background: var(--terracotta); color: #fff; }
-.maison-grille { display: grid; grid-template-columns: 2fr 3fr; gap: 0.75rem; align-items: start; }
-.maison-texte { grid-column: 1 / -1; margin-bottom: 1.5rem; }
-.maison-texte p { max-width: 56ch; margin-top: 1.125rem; font-size: 1.25rem; }
-.maison-passe { order: 1; }
-.maison-cuisine { order: 2; }
-.maison-passe, .maison-cuisine { width: 100%; height: 100%; object-fit: cover; }
-
+/* --------------------------------------------------------------- La maison */
+/* Frise : marqueterie de bois photographiée à Damas */
+.maison { position: relative; padding-top: calc(5rem + clamp(3.5rem, 2.5rem + 4vw, 6.5rem)); background: var(--grenat); }
+.maison::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5rem;
+  background: url("../images/marqueterie.jpg") 50% 50% / auto 12rem repeat-x;
+}
+.maison-grille { display: grid; gap: 2rem; }
+.maison-texte p { max-width: 52ch; margin-top: 1.125rem; font-size: 1.25rem; text-wrap: pretty; }
+.maison-faience { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 @media (min-width: 52rem) {
-  .maison-grille { grid-template-columns: 5fr 3fr 4fr; gap: 1.5rem; align-items: end; }
-  .maison-texte { grid-column: 1; margin: 0; padding-right: clamp(1rem, 4vw, 4rem); align-self: center; }
-  .maison-passe { height: auto; margin-bottom: 5rem; }
-  .maison-cuisine { height: auto; aspect-ratio: 4 / 5; }
+  .maison-grille { grid-template-columns: 5fr 6fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  .maison-faience { aspect-ratio: 1; }
 }
 
 /* ------------------------------------------------------------------ Photos */
@@ -293,7 +347,7 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
 .galerie-liste li { flex: none; scroll-snap-align: start; }
 /* Même hauteur pour toutes les photos, largeur selon leur format */
 .galerie-liste .photo { width: auto; max-width: none; height: clamp(16rem, 70vw, 29rem); }
-.galerie-liste figcaption { margin-top: 0.5rem; color: var(--encre-douce); }
+.galerie-liste figcaption { margin-top: 0.5rem; color: var(--clair-doux); }
 
 @media (hover: hover) and (min-width: 52rem) {
   .galerie-liste { gap: 1.25rem; margin-top: 2rem; }
@@ -301,31 +355,31 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
   .fleches button {
     width: 3rem;
     height: 3rem;
-    border: 1px solid var(--encre);
+    border: 1px solid var(--safran);
     border-radius: 50%;
     background: none;
-    color: var(--encre);
+    color: var(--safran);
     font: 400 1.375rem/1 var(--texte);
     cursor: pointer;
     transition: background-color 0.2s, color 0.2s, opacity 0.2s;
   }
-  .fleches button:hover:not(:disabled) { background: var(--encre); color: var(--creme); }
+  .fleches button:hover:not(:disabled) { background: var(--safran); color: var(--encre); }
   .fleches button:disabled { opacity: 0.3; cursor: default; }
 }
 
 /* ------------------------------------------------------- Horaires et accès */
-.infos { background: var(--sable); }
+.infos { background: var(--grenat); }
 .infos-grille { display: grid; gap: 3rem; }
 .infos-grille > div { min-width: 0; }
-.infos h2 { font-size: 2.25rem; }
+.infos h2 { font-size: 2.5rem; }
 .infos-photo { width: 100%; }
 .infos table { width: 100%; margin-top: 1rem; border-collapse: collapse; }
 .infos th, .infos td { padding-block: 0.3125rem; font-weight: 400; text-align: left; vertical-align: top; }
 .infos td { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
 .infos td span { display: inline-block; margin-left: 1rem; white-space: nowrap; }
-.infos .aujourdhui > * { color: var(--brique); font-weight: 700; }
+.infos .aujourdhui > * { color: var(--safran); font-weight: 700; }
 .infos address { margin-top: 1rem; font-size: 1.375rem; line-height: 1.35; }
-.acces { margin-block: 0.75rem 1.5rem; color: var(--encre-douce); }
+.acces { margin-block: 0.75rem 1.5rem; color: var(--clair-doux); }
 .infos-telephone { margin-top: 1.25rem; }
 .infos-telephone a, .reservation .telephone { font-weight: 700; white-space: nowrap; }
 
@@ -351,10 +405,11 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
   width: 100%;
   height: 3.25rem;
   padding: 0 0.875rem;
-  border: 2px solid #a08a76;
+  border: 2px solid #c98f80;
   border-radius: var(--arrondi);
   background-color: #fff;
   color: var(--encre);
+  color-scheme: light;
   font: inherit;
   font-size: 1.125rem;
   -webkit-appearance: none;
@@ -362,25 +417,25 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
 }
 .champ select {
   padding-right: 2.25rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ab4324' stroke-width='2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a0b12' stroke-width='2'/%3E%3C/svg%3E");
   background-position: right 0.875rem center;
   background-repeat: no-repeat;
   background-size: 0.75rem;
 }
-.champ select:disabled { background-color: var(--sable); color: var(--encre-douce); opacity: 1; }
+.champ select:disabled { background-color: #e6cfc6; color: #5d3a3a; opacity: 1; }
 .champ [aria-invalid="true"] { border-color: var(--erreur); }
 .champ .erreur { margin: 0; color: var(--erreur); font-weight: 700; line-height: 1.3; }
 .champ .erreur:not(:empty) { margin-top: 0.375rem; }
 
 .choix { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; border: 0; }
 .choix label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; cursor: pointer; }
-.choix input { width: 1.375rem; height: 1.375rem; margin: 0; accent-color: var(--terracotta); }
+.choix input { width: 1.375rem; height: 1.375rem; margin: 0; accent-color: var(--safran); }
 
 .confirmation {
   margin-top: 2rem;
   padding: 1.5rem;
   border-radius: var(--arrondi);
-  background: var(--sable);
+  background: var(--grenat);
 }
 .confirmation h3 { font-size: 1.5rem; }
 .confirmation p { margin-top: 0.5rem; }
@@ -390,10 +445,10 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
   width: 100%;
   margin-block: 1rem;
   padding: 0.875rem;
-  border: 2px solid #a08a76;
+  border: 2px solid #c98f80;
   border-radius: var(--arrondi);
   background: #fff;
-  color: inherit;
+  color: var(--encre);
   font: inherit;
   font-size: 1.0625rem;
   line-height: 1.4;
@@ -405,11 +460,11 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
 }
 
 /* ------------------------------------------------------------ Pied de page */
-.pied { padding-block: 2.5rem; background: var(--encre); color: var(--creme); }
+.pied { padding-block: 2.5rem; background: #1b060b; }
 .pied-grille { display: grid; gap: 1.5rem; }
-.pied-nom { font: italic 400 2rem/1.1 var(--titre); }
+.pied-nom { color: var(--safran); font: 400 2.25rem/1.1 var(--titre); }
 .pied a { display: inline-block; padding-block: 0.25rem; }
-.pied-demo { color: #cdbfb0; }
+.pied-demo { color: var(--clair-doux); }
 
 @media (min-width: 52rem) {
   .pied-grille { grid-template-columns: 2fr 2fr 1fr auto; }
@@ -425,8 +480,8 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
   padding: 0.625rem 1.25rem calc(0.625rem + env(safe-area-inset-bottom));
-  background: var(--creme);
-  box-shadow: 0 -2px 12px rgb(43 33 27 / 0.15);
+  background: var(--nuit);
+  box-shadow: 0 -2px 16px rgb(0 0 0 / 0.45);
   transition: transform 0.25s, visibility 0.25s;
 }
 .barre-action.cachee { transform: translateY(110%); visibility: hidden; }
@@ -444,8 +499,8 @@ h2 { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); text-wrap: balance; }
 .texte-legal h1 { font-size: clamp(2.5rem, 1.8rem + 3vw, 3.5rem); }
 .texte-legal h2 { margin-top: 2.5rem; font-size: 1.75rem; }
 .texte-legal p, .credits li { margin-top: 0.75rem; }
-.encadre { padding: 1rem 1.25rem; background: var(--sable); }
-.sans-js { padding: 1.5rem; background: var(--sable); text-align: center; }
+.encadre { padding: 1rem 1.25rem; background: var(--grenat); }
+.sans-js { padding: 1.5rem; background: var(--grenat); text-align: center; }
 
 /* ---------------------------------------------- Préférences du visiteur --- */
 @media (prefers-reduced-motion: reduce) {
