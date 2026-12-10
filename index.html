@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- ✏️ À MODIFIER : titre et description affichés dans Google.
+       Titre : 60 caractères maximum, avec le type de cuisine et la ville.
+       Description : 155 caractères maximum. -->
+  <title>Chez Nour | Restaurant méditerranéen à Colombes (92)</title>
+  <meta name="description" content="Couscous, tajines, mezzés et grillades faits maison au centre de Colombes (92). Consultez la carte et réservez votre table par SMS ou e-mail.">
+
+  <!-- ✏️ À MODIFIER : adresse du site (3 lignes : canonical, og:url, og:image)
+       et aperçu affiché quand on partage le lien sur WhatsApp, Facebook… -->
+  <link rel="canonical" href="https://willem949.github.io/chez-nour/">
+  <meta property="og:url" content="https://willem949.github.io/chez-nour/">
+  <meta property="og:image" content="https://willem949.github.io/chez-nour/images/partage.png">
+  <meta property="og:title" content="Chez Nour, restaurant méditerranéen à Colombes">
+  <meta property="og:description" content="Couscous, tajines, mezzés et grillades faits maison. Réservez votre table.">
+  <meta property="og:type" content="restaurant.restaurant">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="theme-color" content="#ab4324">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Les données Schema.org « Restaurant » sont créées par js/site.js à partir
+       de js/contenu.js : elles correspondent donc toujours à la page. -->
+  <script src="js/contenu.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+
+<body>
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ======================================================== EN-TÊTE === -->
+  <header class="entete">
+    <div class="largeur entete-ligne">
+      <a class="logo" href="#accueil">
+        <img src="images/logo.svg" alt="" width="40" height="40">
+        <span data-texte="nom">Chez Nour</span>
+      </a>
+      <button id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu">
+        <span class="bouton-menu-traits" aria-hidden="true"></span>Menu
+      </button>
+      <nav id="menu" class="menu" aria-label="Menu principal">
+        <a href="#carte">La carte</a>
+        <a href="#maison">La maison</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#infos">Horaires et accès</a>
+        <a class="menu-reserver" href="#reservation">Réserver</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ====================================================== ACCUEIL === -->
+    <section id="accueil" class="accueil">
+      <div class="largeur accueil-texte">
+        <!-- ✏️ À MODIFIER : nom et phrase d'accroche -->
+        <h1>Chez Nour</h1>
+        <p class="accroche">La Méditerranée mijotée à&nbsp;Colombes, comme à la maison.</p>
+        <div id="accueil-boutons" class="boutons">
+          <a class="bouton bouton-plein" href="#reservation">Réserver une table</a>
+          <a class="bouton bouton-contour" href="#infos" data-lien="telephone">Appeler</a>
+        </div>
+        <p class="statut" data-statut></p>
+      </div>
+
+      <!-- Table dressée, décorative. Pour utiliser une photo à la place,
+           remplacer les images ci-dessous par une seule :
+           <img class="accueil-photo" src="images/accueil.jpg" alt="…"> -->
+      <div class="table" aria-hidden="true">
+        <img class="p-pain" src="images/plats/pain.svg" alt="" width="400" height="400">
+        <img class="p-olives" src="images/plats/olives.svg" alt="" width="400" height="400">
+        <img class="p-the" src="images/plats/the.svg" alt="" width="400" height="400">
+        <img class="p-oranges" src="images/plats/oranges.svg" alt="" width="400" height="400">
+        <img class="p-houmous" src="images/plats/houmous.svg" alt="" width="400" height="400">
+        <img class="p-couscous" src="images/plats/couscous.svg" alt="" width="400" height="400">
+      </div>
+      <div class="lumiere" aria-hidden="true"><i></i><i></i><i></i></div>
+    </section>
+    <div class="frise" aria-hidden="true"></div>
+
+    <noscript>
+      <p class="sans-js">Activez JavaScript dans votre navigateur pour voir la carte, les horaires et le formulaire de réservation.</p>
+    </noscript>
+
+    <!-- ===================================================== LA CARTE === -->
+    <!-- Plats et prix : à modifier dans js/contenu.js -->
+    <section id="carte" class="section">
+      <div class="largeur">
+        <h2>La carte</h2>
+        <div id="carte-liste" class="carte-liste"></div>
+        <p id="carte-notes" class="carte-notes"></p>
+      </div>
+    </section>
+
+    <!-- ===================================================== À PROPOS === -->
+    <section id="maison" class="section maison">
+      <div class="largeur maison-grille">
+        <img class="maison-image" src="images/salle.svg" width="800" height="600" loading="lazy"
+             alt="La salle du restaurant : trois fenêtres en arche, carreaux bleus et terracotta, deux tables dressées">
+        <div>
+          <!-- ✏️ À MODIFIER : histoire du restaurant -->
+          <h2>Nour veut dire lumière</h2>
+          <p>C’est aussi le prénom de notre grand-mère. À Sfax, sa porte restait ouverte le dimanche, et il y avait toujours une assiette de plus que d’invités.</p>
+          <p>Samia a appris à rouler la semoule avec elle. Karim, son frère, a passé dix ans dans des cuisines d’Athènes et de Marseille. En 2016, ils ont repris ensemble ce petit local de Colombes pour y réunir leurs recettes.</p>
+          <p>Ici, la carte suit le marché, les plats mijotent dès le matin, et le thé à la menthe se sert sans regarder l’heure.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================== GALERIE === -->
+    <!-- Photos : à modifier dans js/contenu.js -->
+    <section id="galerie" class="section">
+      <div class="largeur">
+        <h2>Sur nos tables</h2>
+        <ul id="galerie-liste" class="galerie-liste" role="list"></ul>
+      </div>
+    </section>
+
+    <!-- ============================================ HORAIRES ET ACCÈS === -->
+    <!-- Horaires et adresse : à modifier dans js/contenu.js -->
+    <section id="infos" class="section infos">
+      <div class="largeur infos-grille">
+        <div>
+          <h2>Horaires</h2>
+          <p class="statut" data-statut></p>
+          <table>
+            <caption class="invisible">Horaires d’ouverture de la semaine</caption>
+            <tbody id="horaires"></tbody>
+          </table>
+        </div>
+        <div>
+          <h2>Nous trouver</h2>
+          <address>
+            <span data-texte="rue"></span><br>
+            <span data-texte="ville"></span>
+          </address>
+          <ul id="acces" class="acces"></ul>
+          <a class="bouton bouton-terre" data-lien="maps" href="#infos" target="_blank" rel="noopener">Itinéraire sur Google Maps</a>
+          <p class="infos-telephone">Une question&nbsp;? <a data-lien="telephone" href="#infos"><span data-texte="telephone"></span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================== RÉSERVATION === -->
+    <section id="reservation" class="section reservation">
+      <div class="largeur reservation-grille">
+        <div>
+          <h2>Réserver une table</h2>
+          <p>Remplissez le formulaire&nbsp;: votre message s’ouvre tout prêt, il ne reste qu’à l’envoyer. Nous vous répondons pour confirmer.</p>
+          <p>Vous êtes plus de <span data-texte="personnesMax">8</span>, ou c’est pour ce soir&nbsp;? Appelez-nous au <a class="telephone" data-lien="telephone" href="#infos"><span data-texte="telephone"></span></a>.</p>
+        </div>
+
+        <div class="reservation-carnet">
+          <form id="formulaire" class="formulaire">
+            <div class="champ champ-large">
+              <label for="nom">Nom</label>
+              <input id="nom" name="nom" type="text" autocomplete="name" maxlength="80" required aria-describedby="erreur-nom">
+              <p class="erreur" id="erreur-nom"></p>
+            </div>
+            <div class="champ">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date" required aria-describedby="erreur-date">
+              <p class="erreur" id="erreur-date"></p>
+            </div>
+            <div class="champ">
+              <label for="heure">Heure</label>
+              <select id="heure" name="heure" required aria-describedby="erreur-heure"></select>
+              <p class="erreur" id="erreur-heure"></p>
+            </div>
+            <div class="champ">
+              <label for="personnes">Nombre de personnes</label>
+              <select id="personnes" name="personnes" required></select>
+            </div>
+            <div class="champ">
+              <label for="telephone">Téléphone</label>
+              <input id="telephone" name="telephone" type="tel" autocomplete="tel" maxlength="25" required aria-describedby="erreur-telephone">
+              <p class="erreur" id="erreur-telephone"></p>
+            </div>
+            <fieldset id="choix-envoi" class="champ-large choix">
+              <legend>Envoyer ma demande par</legend>
+              <label><input type="radio" name="envoi" value="sms" checked> SMS</label>
+              <label><input type="radio" name="envoi" value="email"> E-mail</label>
+            </fieldset>
+            <button class="bouton bouton-terre champ-large" type="submit">Préparer le message</button>
+          </form>
+
+          <!-- Affiché après validation, utile si aucune application ne s'ouvre -->
+          <div id="confirmation" class="confirmation" tabindex="-1" role="status" hidden>
+            <h3 id="confirmation-titre"></h3>
+            <p>Envoyez-le depuis votre messagerie. La table est réservée dès que nous vous avons répondu.</p>
+            <p>Rien ne s’est ouvert&nbsp;? Copiez ce message et envoyez-le à <strong id="confirmation-destinataire"></strong>.</p>
+            <label class="invisible" for="confirmation-message">Votre message</label>
+            <textarea id="confirmation-message" rows="10" readonly></textarea>
+            <button id="copier" class="bouton bouton-contour-terre" type="button">Copier le message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================== PIED DE PAGE === -->
+  <div class="frise" aria-hidden="true"></div>
+  <footer class="pied">
+    <div class="largeur pied-grille">
+      <p class="pied-nom" data-texte="nom">Chez Nour</p>
+      <p>
+        <span data-texte="rue"></span><br><span data-texte="ville"></span><br>
+        <a data-lien="telephone" href="#infos"><span data-texte="telephone"></span></a>
+      </p>
+      <ul id="reseaux" role="list"></ul>
+      <p>
+        <a href="mentions-legales.html">Mentions légales</a><br>
+        © <span data-texte="annee"></span> <span data-texte="nom"></span>
+      </p>
+      <p class="pied-demo" data-demonstration hidden>Site de démonstration&nbsp;: ce restaurant, son équipe et ses coordonnées sont fictifs.</p>
+    </div>
+  </footer>
+
+  <!-- Boutons toujours accessibles au pouce (téléphone uniquement) -->
+  <div id="barre-action" class="barre-action cachee">
+    <a class="bouton bouton-contour" data-lien="telephone" href="#infos">Appeler</a>
+    <a class="bouton bouton-plein" href="#reservation">Réserver</a>
+  </div>
+</body>
+</html>
