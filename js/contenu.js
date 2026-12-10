@@ -20,10 +20,10 @@ const CONTENU = {
   // ---------------------------------------------------------- Coordonnées ---
   nom: "Chez Nour",
 
-  // Numéros réservés à la fiction par l'Arcep : ils ne sonnent chez personne.
+  // Numéro réservé à la fiction par l'Arcep : il ne sonne chez personne.
   telephone: "01 99 00 92 70",
-  mobileSms: "06 39 98 92 70",          // reçoit les demandes ; "" = pas de SMS
-  email: "reservation@chez-nour.example", // reçoit les demandes ; "" = pas d'e-mail
+  mobileSms: "06 67 42 18 14",          // reçoit les demandes ; "" = pas de SMS
+  email: "willemkraiem@gmail.com",      // reçoit les demandes ; "" = pas d'e-mail
 
   adresse: {
     rue: "Rue Saint-Denis",
