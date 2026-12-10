@@ -20,8 +20,7 @@ const CONTENU = {
   // ---------------------------------------------------------- Coordonnées ---
   nom: "Chez Nour",
 
-  // Numéro réservé à la fiction par l'Arcep : il ne sonne chez personne.
-  telephone: "01 99 00 92 70",
+  telephone: "06 67 42 18 14",          // bouton « Appeler » et pied de page
   mobileSms: "06 67 42 18 14",          // reçoit les demandes ; "" = pas de SMS
   email: "willemkraiem@gmail.com",      // reçoit les demandes ; "" = pas d'e-mail
 
